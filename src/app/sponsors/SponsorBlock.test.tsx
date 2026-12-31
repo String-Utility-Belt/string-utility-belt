@@ -73,6 +73,19 @@ describe('PageSponsor', () => {
     fireEvent.click(screen.getByRole('link', { name: /Acme/ }))
     expect(countEvent).toHaveBeenCalledWith({ name: 'sponsor_click', sponsorship: 'acme-now', page: 'presets/decode-saml-request' })
   })
+
+  it('counts a middle click, which opens the link without a click event', () => {
+    render(<PageSponsor page={{ kind: 'utility', id: 'trim' }} sponsorships={[booking]} />)
+    fireEvent(screen.getByRole('link', { name: /Acme/ }), new MouseEvent('auxclick', { bubbles: true, button: 1 }))
+    expect(countEvent).toHaveBeenCalledTimes(1)
+    expect(countEvent).toHaveBeenCalledWith({ name: 'sponsor_click', sponsorship: 'acme-now', page: 'util/trim' })
+  })
+
+  it.each([['right', 2], ['back', 3], ['forward', 4]])('does not count the %s button, which follows no link', (_, button) => {
+    render(<PageSponsor page={{ kind: 'utility', id: 'trim' }} sponsorships={[booking]} />)
+    fireEvent(screen.getByRole('link', { name: /Acme/ }), new MouseEvent('auxclick', { bubbles: true, button }))
+    expect(countEvent).not.toHaveBeenCalled()
+  })
 })
 
 describe('HousePromo', () => {

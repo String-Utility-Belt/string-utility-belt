@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Sponsor clicks with the middle mouse button are counted.** Opening the link in a sponsor block, or in one of our own
+  tools' blocks in the same place, with a middle click went uncounted, because browsers don't report it as a click.
+- **The advertise page no longer says every sponsor can measure visits in their own analytics.** That holds for a link to
+  the sponsor's own website, not for one to a GitHub repository; the page now says what a sponsor sees in each case.
+
 ## [1.18.0] - 2026-11-06
 
 ### Added
